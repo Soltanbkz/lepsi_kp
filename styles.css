@@ -1,0 +1,235 @@
+/* ============================================================
+   Lepsi Travel — Deck Styles
+   Aesthetic: dark mountain expedition, warm sand accent
+   ============================================================ */
+
+:root {
+  --bg:        #0E120F;
+  --bg-2:      #161B17;
+  --paper:     #F2EEE6;
+  --paper-2:   #E6E0D2;
+  --ink:       #F2EEE6;
+  --ink-dim:   #B8B2A5;
+  --ink-mute:  #6C6A62;
+  --sand:      #C4A572;
+  --sand-deep: #9A7E50;
+  --sage:      #5B6B5A;
+  --rust:      #B25A2E;
+  --line:      rgba(242, 238, 230, 0.14);
+  --line-dark: rgba(14, 18, 15, 0.14);
+
+  --f-display: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --f-body:    "Manrope", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+deck-stage {
+  background: #000;
+}
+
+deck-stage > section {
+  width: 1920px;
+  height: 1080px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 22px;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+deck-stage > section.paper {
+  background: var(--paper);
+  color: var(--bg);
+}
+
+/* ---------- Type primitives ---------- */
+.display {
+  font-family: var(--f-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.94;
+}
+.kicker {
+  font-family: var(--f-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sand);
+  font-weight: 500;
+}
+.eyebrow {
+  font-family: var(--f-mono);
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.paper .eyebrow { color: var(--ink-mute); }
+.lead { font-size: 28px; line-height: 1.45; color: var(--ink-dim); max-width: 1100px; text-wrap: pretty; }
+.paper .lead { color: #3a3a35; }
+
+/* ---------- Top/bottom chrome on every slide ---------- */
+.slide-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.slide-chrome .top, .slide-chrome .bot {
+  position: absolute;
+  left: 80px; right: 80px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-family: var(--f-mono);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.slide-chrome .top { top: 56px; }
+.slide-chrome .bot { bottom: 56px; }
+.paper .slide-chrome .top, .paper .slide-chrome .bot { color: #8b8779; }
+.brand-mark {
+  display: inline-flex; align-items: center; gap: 14px;
+  color: var(--ink); font-weight: 500;
+}
+.paper .brand-mark { color: var(--bg); }
+.brand-mark .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--sand);
+  box-shadow: 0 0 0 4px rgba(196, 165, 114, 0.18);
+}
+
+/* ---------- Slide body padding helpers ---------- */
+.body {
+  flex: 1;
+  display: flex;
+  padding: 140px 120px 140px;
+  position: relative;
+  z-index: 2;
+}
+.body.center { align-items: center; justify-content: center; }
+.body.cols   { gap: 80px; }
+
+/* ---------- Buttons / pills ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.paper .pill { border-color: rgba(14,18,15,0.14); color: #56544a; }
+
+/* ---------- Image slots ---------- */
+image-slot {
+  --slot-bg: rgba(255,255,255,0.04);
+  --slot-border: rgba(242,238,230,0.18);
+  --slot-color: var(--ink-dim);
+  background: linear-gradient(135deg, #1a201b 0%, #11150f 100%);
+}
+.paper image-slot {
+  --slot-bg: rgba(14,18,15,0.04);
+  --slot-border: rgba(14,18,15,0.14);
+  --slot-color: #6c6a62;
+  background: linear-gradient(135deg, #e8e2d3 0%, #d6cfbd 100%);
+}
+
+/* ---------- Map dot ---------- */
+.map-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--sand);
+  box-shadow: 0 0 0 6px rgba(196,165,114,0.2), 0 0 0 14px rgba(196,165,114,0.08);
+}
+
+/* ---------- Divider ---------- */
+.hr {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 32px 0;
+}
+.paper .hr { background: rgba(14,18,15,0.12); }
+
+/* ---------- Number grid ---------- */
+.bignum {
+  font-family: var(--f-display);
+  font-size: 140px;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--sand);
+}
+.bignum .small { color: var(--ink-dim); font-size: 0.4em; letter-spacing: 0; }
+
+/* ---------- Topo background pattern (decorative SVG) ---------- */
+.topo {
+  position: absolute; inset: 0;
+  background-image: url("topo.svg");
+  background-size: 1400px;
+  background-position: center;
+  opacity: 0.06;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.paper .topo { opacity: 0.07; mix-blend-mode: multiply; }
+
+/* ---------- Vignette ---------- */
+.vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* ---------- Marquee feel for hero cover ---------- */
+.runner {
+  position: absolute;
+  left: 0; right: 0;
+  display: flex; gap: 60px;
+  font-family: var(--f-mono);
+  font-size: 16px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+.runner span::before { content: "✦"; margin-right: 60px; color: var(--sand); }
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 32px;
+  background: rgba(255,255,255,0.02);
+}
+.paper .card {
+  border-color: rgba(14,18,15,0.14);
+  background: rgba(14,18,15,0.02);
+}
+
+/* ---------- Lang switching ---------- */
+.t-en { display: none; }
+:root[data-lang="en"] .t-ru { display: none; }
+:root[data-lang="en"] .t-en { display: inline; }
+:root[data-lang="en"] .t-en.block,
+:root[data-lang="ru"] .t-ru.block { display: block; }
+
+/* For elements that wrap children, allow block default */
+.t-ru, .t-en {
+  /* override below by class .block where needed */
+}
+
+/* ---------- Print ---------- */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  deck-stage { background: #fff; }
+}
